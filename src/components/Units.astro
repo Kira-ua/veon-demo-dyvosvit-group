@@ -1,0 +1,85 @@
+---
+// Лінійка «Вік»: садок → школа → ліцей; column widths follow the length of each stage (4,5 : 5 : 8). Facts: W-F007…W-F016.
+import FutureLink from "./FutureLink.astro";
+import Photo from "./Photo.astro";
+import Icon from "./Icon.astro";
+import { unit } from "../data/dyvosvit";
+const NOTE = "Розділ у розробці";
+const cols = [
+  { id: "sadok" as const, title: "Садок", units: 4.5, ends: ["1,5 року", "6 років"], photo: "sadok",
+    alt: "Малюки граються в сухому басейні з кольоровими кульками в садку",
+    hours: "8:30–19:00, міні-садок 8:30–13:00", price: "від 12 800", priceNote: "грн/міс",
+    ticks: ["Групи до 10–16 дітей за віком", "Басейн, англійська, танці", "Власна кухня, 4-⁠разове харчування"],
+    more: "Детальніше про садок", extra: "Підготовка до школи" },
+  { id: "shkola" as const, title: "Початкова школа", units: 5, ends: ["0 клас", "4 клас"], photo: "shkola",
+    alt: "Урок у класі початкової школи: діти в блакитній формі піднімають руки",
+    hours: "9:00–18:00, продовжений день", price: "25 000", priceNote: "грн/міс",
+    ticks: ["Працює з 2011 року", "Англійська з носієм мови", "Психолог і логопед"],
+    more: "Детальніше про школу" },
+  { id: "litsei" as const, title: "Ліцей", units: 8, ends: ["5 клас", "12 клас"], photo: "litsei",
+    alt: "Ліцеїстка дивиться в мікроскоп у хімічній лабораторії",
+    hours: "9:00–18:00, 3-⁠разове харчування", price: "32 500", priceNote: "грн/міс",
+    ticks: ["Ліцензований заклад", "Англійська з носієм, німецька", "Хімлабораторія і планетарій", "Школа без гаджетів"],
+    more: "Детальніше про ліцей" },
+];
+const basein = unit("basein");
+const tabir = unit("tabir");
+---
+<section id="pidrozdily" class="sec" data-rec="W-R003,W-R016,MA-R002,GA-R002" aria-labelledby="pidrozdily-h">
+  <div class="container">
+    <div class="sec__head">
+      <h2 id="pidrozdily-h">Від садка до ліцею — одна адреса</h2>
+      <p class="sec__lead">Оберіть ступінь за віком дитини: у кожній однаково видно години, ціну й телефон.</p>
+    </div>
+    <div class="age">
+      {cols.map((c, i) => {
+        const u = unit(c.id);
+        return (
+          <article class={`age__col age__col--${c.id}`} style={`--units:${c.units}; --reveal-delay:${i * 100}ms`} data-reveal aria-labelledby={`${c.id}-h`}>
+            <div class="age__seg" aria-hidden="true"></div>
+            <div class="age__ends" aria-hidden="true"><span>{c.ends[0]}</span><span>{c.ends[1]}</span></div>
+            <div class="age__body">
+              <div class="age__title"><h3 id={`${c.id}-h`}>{c.title}</h3><p class="age__age">{u.age}</p></div>
+              <Photo name={c.photo} widths={[480, 720]} w={720} h={540} alt={c.alt} sizes={c.id === "litsei" ? "(min-width: 64rem) 560px, (min-width: 48rem) 90vw, calc(100vw - 72px)" : "(min-width: 64rem) 400px, (min-width: 48rem) 90vw, calc(100vw - 72px)"} />
+              <dl class="facts">
+                <div><dt>Години</dt><dd>{c.hours}</dd></div>
+                <div><dt>Вартість</dt><dd><b>{c.price}</b> {c.priceNote}</dd></div>
+              </dl>
+              <ul class="ticks">{c.ticks.map((t) => <li>{t}</li>)}</ul>
+              <div class="age__acts">
+                <a class="btn btn--tel" href={`tel:${u.phones[0].tel}`} data-rec="W-R002"><Icon name="phone" size={18} /><span class="visually-hidden">{c.title}:</span> {u.phones[0].display}</a>
+                <FutureLink note={NOTE}>{c.more}</FutureLink>
+                {c.extra && <FutureLink note={NOTE}>{c.extra}</FutureLink>}
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="addons">
+      <article class="addon" aria-labelledby="basein-h" data-reveal>
+        <Photo name="basein" widths={[480]} w={480} h={360} alt="Інструкторка тримає немовля у воді дитячого басейну" sizes="(min-width: 48rem) 176px, calc(100vw - 40px)" />
+        <div class="addon__text">
+          <h3 id="basein-h">Дитячий басейн «Три стихії»</h3>
+          <p>Заняття з плавання з раннього віку, тепла і чиста вода, досвідчені інструктори. Розклад і вартість — за телефоном.</p>
+        </div>
+        <div class="addon__acts">
+          <a class="btn btn--tel" href={`tel:${basein.phones[0].tel}`} data-rec="W-R002"><Icon name="phone" size={18} /><span class="visually-hidden">Басейн:</span> {basein.phones[0].display}</a>
+          <FutureLink note={NOTE}>Детальніше про басейн</FutureLink>
+        </div>
+      </article>
+      <article class="addon" aria-labelledby="tabir-h" data-reveal style="--reveal-delay:100ms">
+        <Photo name="tabir" widths={[480]} w={480} h={360} alt="Усміхнена дівчинка з квітковим намистом у літньому таборі" sizes="(min-width: 48rem) 176px, calc(100vw - 40px)" />
+        <div class="addon__text">
+          <h3 id="tabir-h">Літній табір, 6–14 років</h3>
+          <p>5 тематичних змін, 9:00–18:00, групи по 12–14 дітей, від 12 600 грн за зміну. Дати сезону 2027 уточнюйте за телефоном.</p>
+        </div>
+        <div class="addon__acts">
+          <a class="btn btn--tel" href={`tel:${tabir.phones[0].tel}`} data-rec="W-R002"><Icon name="phone" size={18} /><span class="visually-hidden">Табір:</span> {tabir.phones[0].display}</a>
+          <FutureLink note={NOTE}>Детальніше про табір</FutureLink>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

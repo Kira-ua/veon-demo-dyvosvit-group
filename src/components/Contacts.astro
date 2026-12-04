@@ -1,0 +1,42 @@
+---
+// Вечір: адреса, як знайти, довідник телефонів, соцмережі. Facts: company.contacts, socials[].
+import Icon from "./Icon.astro";
+import CallTrigger from "./CallTrigger.astro";
+import { UNITS, SOCIALS, EMAIL, MAP_URL } from "../data/dyvosvit";
+---
+<section id="kontakty" class="evening on-dark" data-rec="W-R002" aria-labelledby="kontakty-h">
+  <div class="container evening__grid">
+    <div class="evening__place">
+      <h2 id="kontakty-h">Щирецька,&nbsp;36</h2>
+      <p><strong>Львів, територія ТВК «Південний».</strong> Вхід до ліцею з вулиці Щирецької навпроти автосалону, корпус початкової школи поряд із садочком.</p>
+      <a class="link" href={MAP_URL} target="_blank" rel="noopener"><Icon name="map" size={18} />Відкрити на карті</a>
+      <div class="evening__cta">
+        <CallTrigger class="btn btn--amber btn--lg">Записатися на екскурсію</CallTrigger>
+      </div>
+      <div class="socials" data-rec="S-R008">
+        <h3>Соцмережі підрозділів</h3>
+        <ul class="socials__list">
+          {SOCIALS.map((s) => (
+            <li class="socials__row">
+              <span class="socials__unit">{s.unit}</span>
+              <span class="socials__links">{s.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label}<span class="visually-hidden">: {s.unit}</span></a>)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <div class="dir" id="dovidnyk" aria-label="Телефони підрозділів">
+      {UNITS.map((u) => (
+        <div class="dir__row">
+          <div class="dir__title"><h3>{u.full}</h3><p>{u.age}</p></div>
+          {u.hours && <p class="dir__hours">{u.hours}</p>}
+          <div class="dir__nums">{u.phones.map((ph) => <a href={`tel:${ph.tel}`}>{ph.display}</a>)}</div>
+        </div>
+      ))}
+      <div class="dir__row dir__row--mail">
+        <p class="dir__hours">Електронна пошта</p>
+        <div class="dir__nums"><a href={`mailto:${EMAIL}`}>{EMAIL}</a></div>
+      </div>
+    </div>
+  </div>
+</section>

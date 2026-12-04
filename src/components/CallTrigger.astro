@@ -1,0 +1,6 @@
+---
+// Opens the «Кому подзвонити?» panel. Without scripts it is a plain link to the phone directory in #kontakty.
+interface Props { class?: string; rec?: string; }
+const { class: cls, rec = "W-R002" } = Astro.props;
+---
+<a class={cls} href="#dovidnyk" data-call-open aria-haspopup="dialog" aria-controls="call" data-rec={rec}><slot /></a>

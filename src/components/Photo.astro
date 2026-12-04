@@ -1,0 +1,10 @@
+---
+// Client photo from public/img: WebP variants <name>-<w>.webp with width/height set (CLS 0).
+import { asset } from "../data/dyvosvit";
+interface Props { name: string; widths: number[]; w: number; h: number; alt: string; sizes: string; eager?: boolean; class?: string; }
+const { name, widths, w, h, alt, sizes, eager = false, class: cls } = Astro.props;
+const sorted = [...widths].sort((a, b) => a - b);
+const srcset = sorted.map((x) => `${asset(`img/${name}-${x}.webp`)} ${x}w`).join(", ");
+---
+<img class={cls} src={asset(`img/${name}-${sorted[sorted.length - 1]}.webp`)} srcset={srcset} sizes={sizes} width={w} height={h} alt={alt}
+  loading={eager ? "eager" : "lazy"} decoding="async" fetchpriority={eager ? "high" : undefined} />

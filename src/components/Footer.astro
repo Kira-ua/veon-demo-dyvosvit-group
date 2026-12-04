@@ -1,0 +1,27 @@
+---
+import Brand from "./Brand.astro";
+import FutureLink from "./FutureLink.astro";
+const NOTE = "Розділ у розробці";
+---
+<footer class="foot on-dark">
+  <div class="container">
+    <div class="foot__grid">
+      <div><Brand /></div>
+      <nav aria-labelledby="foot-units">
+        <h2 id="foot-units">Підрозділи</h2>
+        <ul>{["Садок", "Початкова школа", "Ліцей", "Басейн", "Літній табір"].map((x) => <li><FutureLink note={NOTE}>{x}</FutureLink></li>)}</ul>
+      </nav>
+      <nav aria-labelledby="foot-more">
+        <h2 id="foot-more">Ще на сайті</h2>
+        <ul>{["Підготовка до школи", "Новини", "Медіа"].map((x) => <li><FutureLink note={NOTE}>{x}</FutureLink></li>)}</ul>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <p>© 2026 Навчальний комплекс «Дивосвіт», Львів</p>
+      <ul>
+        <li><FutureLink note={NOTE}>Політика конфіденційності</FutureLink></li>
+        <li><FutureLink note={NOTE}>Політика cookie</FutureLink></li>
+      </ul>
+    </div>
+  </div>
+</footer>

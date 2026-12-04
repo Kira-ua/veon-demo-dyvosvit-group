@@ -1,0 +1,100 @@
+/* Hallmark · shape: one day, two rulers · genre: editorial · theme: custom · job: book · idea: "Один сонячний день на Щирецькій: від бурштинового ранку до вечора, вік і день — дві лінійки" · vibe: "сонячний ранок, тепла книжкова антиква, вечірня тиша"
+ * paper: #FFFFFF · accent: #FFB84D · display: Alegreya · body: Alegreya Sans · hero: бурштинове поле з H1 і горизонт-фото басейну · nav: проста шапка з кнопкою «Подзвонити» · footer: вечірній контакт-подвал · imagery: client photos · signature: лінійки «Вік» і «Повний день»
+ * axes: light/roman-serif/warm · posture: committed · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E (motion), kept to five purposeful effects from concept.md 8.7, all transform/opacity, off under reduced motion */
+/* Hallmark · waive 7b · tokens.css --white #FFFFFF · чистий білий — затверджена палітра concept.md 8.2 (денний фон і текст на вечірньому), контраст розрахований саме для нього */
+/* Hallmark · waive 39b · .btn--lg, .btn--tel 56px · concept.md 8.5 і 8.11: головна кнопка і номери телефонів 56 px, батьки дзвонять з телефона однією рукою (запис у decisions.md) */
+/* Hallmark · answer 23 · hero amber field and evening amber address are the posture «committed» from concept.md 8.2 (ранок і вечір сторінки) */
+/* Hallmark · answer 41 · --color-accent-ink (#A15C00) is never text on the amber field: there it is only the underline of the «Обрати за віком» link, whose text is ink #05052B; as text it sits on white/surface only */
+/* Hallmark · answer 49 · these tel: labels are .btn, which already has white-space: nowrap; the unit name is visually hidden, so the visible label is the number only (checked at 320 px) */
+/* Hallmark · answer F4 · .btn--tel is an outlined white control, not a filled one; filled: navy primary on light, amber on the evening */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md), filled from design/concept.md. */
+
+/* Fonts: self-hosted woff2 (Alegreya, Alegreya Sans; SIL OFL 1.1), cyrillic + latin subsets only. */
+@font-face { font-family: "Alegreya"; font-style: normal; font-weight: 700; font-display: swap; src: url("../assets/fonts/alegreya-cyrillic-700-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Alegreya"; font-style: normal; font-weight: 700; font-display: swap; src: url("../assets/fonts/alegreya-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Alegreya"; font-style: normal; font-weight: 500; font-display: swap; src: url("../assets/fonts/alegreya-cyrillic-500-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Alegreya"; font-style: normal; font-weight: 500; font-display: swap; src: url("../assets/fonts/alegreya-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Alegreya Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/alegreya-sans-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Alegreya Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/alegreya-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Alegreya Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("../assets/fonts/alegreya-sans-cyrillic-500-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Alegreya Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("../assets/fonts/alegreya-sans-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Alegreya Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("../assets/fonts/alegreya-sans-cyrillic-700-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Alegreya Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("../assets/fonts/alegreya-sans-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Metric fallbacks so the swap does not shift the layout. */
+@font-face { font-family: "Alegreya Fallback"; src: local("Georgia"); size-adjust: 96%; ascent-override: 98%; descent-override: 32%; line-gap-override: 0%; }
+@font-face { font-family: "Alegreya Sans Fallback"; src: local("Arial"); size-adjust: 88%; ascent-override: 102%; descent-override: 34%; line-gap-override: 0%; }
+
+/* Client design tokens: only from design/concept.md (veon-concept colors, fonts). */
+:root {
+  /* Palette (concept.md 8.2) */
+  --navy: #05052B;          /* основний: текст, primary, вечірній фон */
+  --amber: #FFB84D;         /* акцент: поле першого екрана, заливки лінійок */
+  --white: #FFFFFF;         /* денний фон */
+  --day: #F2F4FA;           /* денна поверхня */
+  --ink-muted: #4A4A68;     /* приглушений текст на світлому */
+  --night-2: #14143F;       /* вечірня поверхня */
+  --night-muted: #B9B9D6;   /* приглушений текст на вечірньому */
+  --amber-ink: #A15C00;     /* «бурштиновий» текст на білому */
+  --rule: #8A8AA6;          /* межі UI, поділки лінійок */
+
+  /* Roles */
+  --color-bg: var(--white);
+  --color-text: var(--navy);
+  --color-accent: var(--amber);
+  --color-surface: var(--day);
+  --color-muted: var(--ink-muted);
+  --color-rule: var(--rule);
+  --color-rule-soft: rgb(138 138 166 / .35);
+  --color-accent-ink: var(--amber-ink);
+  --color-night: var(--navy);
+  --color-night-2: var(--night-2);
+  --color-night-text: var(--white);
+  --color-night-muted: var(--night-muted);
+  --color-scrim: rgb(5 5 43 / .45);
+  --color-scrim-soft: rgb(5 5 43 / .2);
+  --color-tick: rgb(5 5 43 / .3);
+  --color-shadow: rgb(5 5 43 / .12);
+  --color-primary-hover: color-mix(in oklab, var(--navy) 88%, var(--white));
+  --color-amber-hover: color-mix(in oklab, var(--amber) 80%, var(--white));
+  --color-focus: var(--navy);
+  --color-focus-dark: var(--amber);
+
+  /* Type */
+  --font-display: "Alegreya", "Alegreya Fallback", Georgia, serif;
+  --font-body: "Alegreya Sans", "Alegreya Sans Fallback", system-ui, sans-serif;
+  --text-h1: clamp(2.5rem, 1.6rem + 3.6vw, 5rem);
+  --text-h2: clamp(2rem, 1.6rem + 1.6vw, 3rem);
+  --text-h3: clamp(1.375rem, 1.2rem + .7vw, 1.75rem);
+  --text-lead: clamp(1.1875rem, 1.1rem + .4vw, 1.375rem);
+  --text-body: clamp(1.0625rem, 1.04rem + .1vw, 1.125rem);
+  --text-sm: .9375rem;
+  --text-figure: clamp(3rem, 2rem + 4vw, 6rem);
+
+  /* Space: step 8 */
+  --s-1: .5rem; --s-2: 1rem; --s-3: 1.5rem; --s-4: 2rem; --s-6: 3rem; --s-8: 4rem; --s-12: 6rem; --s-16: 8rem;
+  --space: clamp(1.25rem, .4rem + 3.6vw, 5rem); /* side gutter: 20 → 80 */
+  --gap: clamp(1rem, .8rem + .6vw, 1.5rem);
+  --section: clamp(4.5rem, 2.6rem + 5.6vw, 8rem);
+  --section-l: clamp(6rem, 3.6rem + 7vw, 10rem);
+  --container: 1280px;
+
+  /* Shape */
+  --radius: 10px;
+  --radius-photo: 16px;
+  --radius-pill: 999px;
+
+  /* Chrome */
+  --header-h: 56px;
+  --z-sticky: 200; --z-nav: 300; --z-modal: 400; --z-tooltip: 600;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-in: cubic-bezier(.5, 0, .75, 0);
+  --dur: 500ms;
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+@media (min-width: 48rem) { :root { --header-h: 72px; } }
+@media (min-width: 70rem) { :root { --header-h: 80px; } }

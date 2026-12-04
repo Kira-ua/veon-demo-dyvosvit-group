@@ -1,0 +1,20 @@
+---
+import Icon from "./Icon.astro";
+import { UNITS } from "../data/dyvosvit";
+---
+<dialog class="call" id="call" aria-labelledby="call-title" data-rec="W-R002,W-R018,MA-R001,GA-R001">
+  <div class="call__head">
+    <h2 id="call-title">Кому подзвонити?</h2>
+    <button class="call__close" type="button" data-call-close aria-label="Закрити" autofocus><Icon name="close" /></button>
+  </div>
+  <p class="call__hint">Оберіть підрозділ за віком дитини. Екскурсію в садок проводять безкоштовно.</p>
+  <ul>
+    {UNITS.map((u) => (
+      <li class="call__row">
+        <div class="call__who"><b>{u.full}</b><span>{u.age}</span></div>
+        <div class="call__nums">{u.phones.map((ph) => <a href={`tel:${ph.tel}`}>{ph.display}</a>)}</div>
+        {u.hours && <span class="call__hours">{u.hours}</span>}
+      </li>
+    ))}
+  </ul>
+</dialog>

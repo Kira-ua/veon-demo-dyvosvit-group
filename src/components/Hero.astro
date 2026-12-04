@@ -1,0 +1,27 @@
+---
+import Icon from "./Icon.astro";
+import CallTrigger from "./CallTrigger.astro";
+import { asset } from "../data/dyvosvit";
+const m = (w: number) => `${asset(`img/pool-m-${w}.webp`)} ${w}w`;
+const l = (w: number) => `${asset(`img/pool-l-${w}.webp`)} ${w}w`;
+---
+<section id="hero" class="hero" data-rec="W-R001,W-R009,W-R014,MA-R001,GA-R001,MA-R006,GA-R006" aria-labelledby="h1">
+  <div class="container hero__in" data-hero-text>
+    <h1 id="h1" data-rec="W-R011,SEO-R001">Садок, школа і ліцей повного дня на Щирецькій, 36</h1>
+    <p class="hero__lead">Від 1,5 року до 12 класу в одному кампусі на півдні Львова<span class="hero__more">: власний дитячий басейн, укриття, харчування, англійська з носієм мови</span>.</p>
+    <div class="hero__side">
+      <div class="hero__actions">
+        <CallTrigger class="btn btn--primary btn--lg" rec="W-R001,W-R002">Записатися на екскурсію</CallTrigger>
+        <a class="link" href="#pidrozdily">Обрати за віком <Icon name="arrow-down" size={18} /></a>
+      </div>
+      <p class="hero__meta num">вул. Щирецька, 36 — садок 8:30–19:00, школа і ліцей 9:00–18:00</p>
+    </div>
+  </div>
+  <div class="container hero__photos">
+    <picture class="hero__photo">
+      <source media="(max-width: 47.99rem)" srcset={[m(480), m(800)].join(", ")} sizes="calc(100vw - 40px)" width="800" height="600" />
+      <img src={asset("img/pool-l-1120.webp")} srcset={[l(560), l(840), l(1120)].join(", ")} sizes="(min-width: 90rem) 1280px, 92vw"
+        width="1120" height="720" alt="Хлопчик у шапочці й окулярах для плавання сміється у воді дитячого басейну «Дивосвіту»" fetchpriority="high" decoding="async" />
+    </picture>
+  </div>
+</section>

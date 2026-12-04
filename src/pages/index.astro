@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Units from "../components/Units.astro";
+import Day from "../components/Day.astro";
+import Campus from "../components/Campus.astro";
+import Prices from "../components/Prices.astro";
+import Admission from "../components/Admission.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import CallPanel from "../components/CallPanel.astro";
+import StickyCall from "../components/StickyCall.astro";
+import fontH1 from "../assets/fonts/alegreya-cyrillic-700-normal.woff2?url";
+import { UNITS, SAME_AS, asset } from "../data/dyvosvit";
+
+const title = "Дивосвіт — приватний садок, школа і ліцей у Львові";
+const description = "Навчальний комплекс «Дивосвіт», вул. Щирецька, 36: садок з 1,5 року з басейном, початкова школа і ліцей 5–12 класів повного дня. Ціни, вступ, телефони.";
+
+const address = { "@type": "PostalAddress", streetAddress: "вул. Щирецька, 36", addressLocality: "Львів", addressCountry: "UA" };
+const tel = (id: string) => UNITS.find((u) => u.id === id)!.phones.map((p) => p.tel);
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: "Навчальний комплекс «Дивосвіт»",
+  logo: asset("icon.png"),
+  address,
+  sameAs: SAME_AS,
+  department: [
+    { "@type": "Preschool", name: "Дитячий садок «Дивосвіт»", address, telephone: tel("sadok"), openingHours: "Mo-Fr 09:00-18:00" },
+    { "@type": "ElementarySchool", name: "Початкова школа «Дивосвіт»", address, telephone: tel("shkola")[0], openingHours: "Mo-Fr 08:30-19:00", foundingDate: "2011" },
+    { "@type": "HighSchool", name: "Ліцей «Дивосвіт»", address, telephone: tel("litsei")[0], openingHours: "Mo-Fr 08:30-19:00" },
+    { "@type": "SportsActivityLocation", name: "Дитячий басейн «Три стихії»", address, telephone: tel("basein")[0] },
+    { "@type": "EducationalOrganization", name: "Літній табір «Дивосвіт»", address, telephone: tel("tabir")[0] },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="preload" href={fontH1} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={asset("icon.png")} type="image/png" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} data-rec="W-R011,SEO-R002,S-R008" />
+  </Fragment>
+  <Header slot="header" />
+  <Hero />
+  <Units />
+  <Day />
+  <Campus />
+  <Prices />
+  <Admission />
+  <Contacts />
+  <Footer slot="footer" />
+  <CallPanel slot="footer" />
+  <StickyCall slot="footer" />
+</Base>

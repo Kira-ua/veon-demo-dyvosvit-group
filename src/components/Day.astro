@@ -1,0 +1,36 @@
+---
+// Лінійка «Повний день»: one time axis 8:00–19:00 in half-hour steps (22 slots). Facts: W-F007, W-F009, W-F010, W-F011, W-F012.
+const slot = (t: string) => { const [h, m] = t.split(":").map(Number); return (h - 8) * 2 + (m >= 30 ? 1 : 0) + 1; };
+const lanes = [
+  { name: "Садок", from: "8:30", to: "19:00", note: "4-⁠разове харчування, власна кухня" },
+  { name: "Міні-садок", from: "8:30", to: "13:00", note: "сніданок і обід" },
+  { name: "Початкова школа", short: "Школа", from: "9:00", to: "18:00", note: "харчування і продовжений день до 18:00" },
+  { name: "Ліцей", from: "9:00", to: "18:00", note: "3-⁠разове харчування, кухня за HACCP" },
+];
+const hours = Array.from({ length: 12 }, (_, k) => `${8 + k}:00`);
+---
+<section id="povnyi-den" class="sec sec--day" aria-labelledby="day-h">
+  <div class="container">
+    <div class="sec__head">
+      <h2 id="day-h">Скільки триває день дитини</h2>
+      <p class="sec__lead">Садок відкритий до 19:00, школа і ліцей працюють до 18:00, харчування — всередині дня.</p>
+    </div>
+    <p class="day-ends" aria-hidden="true"><span>8:30</span><span>19:00</span></p>
+    <div class="day" data-reveal>
+      <div class="day__axis" aria-hidden="true">{hours.map((h) => <span>{h}</span>)}</div>
+      <div class="day__grid" aria-hidden="true">{Array.from({ length: 11 }, () => <span></span>)}</div>
+      {lanes.map((l, i) => {
+        const s = slot(l.from), e = slot(l.to);
+        const vars = `--i:${i}; --row:${i + 2}; --cs:${s + 1}; --ce:${e + 1}; --mcol:${i + 2}; --mrs:${s + 1}; --mre:${e + 1}; --mnote:${25 + i}`;
+        return (
+          <div class="lane" style={vars}>
+            <p class="lane__label"><b>{l.short ? <><span class="lane__short" aria-hidden="true">{l.short}</span><span class="lane__full">{l.name}</span></> : l.name}</b> <span class="num">{l.from}–{l.to}</span></p>
+            <span class="lane__fill" aria-hidden="true"></span>
+            <p class="lane__note"><b>{l.name}:</b> {l.note}</p>
+          </div>
+        );
+      })}
+    </div>
+    <p class="day__foot">Група для дітей 1,5–2 років працює з 8:30 до 18:00.</p>
+  </div>
+</section>

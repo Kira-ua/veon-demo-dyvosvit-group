@@ -1,0 +1,30 @@
+---
+// Як вступити. Facts: W-F008 (free tour), W-F009 (contract for a year), W-F011, W-F013.
+import Icon from "./Icon.astro";
+import { unit } from "../data/dyvosvit";
+const ways = [
+  { id: "sadok" as const, title: "Садок", sub: "1,5–6 років", steps: ["Безкоштовна екскурсія", "Договір на рік"] },
+  { id: "shkola" as const, title: "Початкова школа", sub: "0–4 клас", steps: ["Екскурсія", "Співбесіда", "Договір"] },
+  { id: "litsei" as const, title: "Ліцей", sub: "5–12 клас", steps: ["Тестування, середній бал від 6", "Співбесіда з психологом"] },
+];
+---
+<section id="vstup" class="sec" data-rec="W-R005,GA-R002" aria-labelledby="vstup-h">
+  <div class="container">
+    <div class="sec__head">
+      <h2 id="vstup-h">Що буде після дзвінка</h2>
+      <p class="sec__lead">Кроки вступу для кожного підрозділу. Перший крок — дзвінок у потрібний підрозділ.</p>
+    </div>
+    <div class="ways">
+      {ways.map((w, i) => {
+        const u = unit(w.id);
+        return (
+          <article class="way" data-reveal style={`--reveal-delay:${i * 100}ms`} aria-labelledby={`way-${w.id}`}>
+            <div class="way__title"><h3 id={`way-${w.id}`}>{w.title}</h3><p>{w.sub}</p></div>
+            <ol class="steps">{w.steps.map((s) => <li>{s}</li>)}</ol>
+            <a class="btn btn--tel way__tel" href={`tel:${u.phones[0].tel}`} data-rec="W-R002"><Icon name="phone" size={18} /><span class="visually-hidden">{w.title}:</span> {u.phones[0].display}</a>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

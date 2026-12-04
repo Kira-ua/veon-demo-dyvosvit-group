@@ -1,0 +1,38 @@
+---
+// Ціни 2026/2027. Facts: W-F009, W-F011, W-F013, W-F015, W-F016, W-F017 (camp season not confirmed).
+import FutureLink from "./FutureLink.astro";
+const rows: { name: string; sub: string; price: string; per: string; terms: string; tel?: { display: string; tel: string }; day: string }[] = [
+  { name: "Садок повного дня", sub: "1,5–6 років", price: "20 800 грн", per: "на місяць", terms: "Оплата до 10 числа, договір на рік", day: "8:30–19:00, 4-⁠разове харчування" },
+  { name: "Міні-садок", sub: "неповний день", price: "12 800 грн", per: "на місяць або 900 грн за день", terms: "Оплата до 10 числа, договір на рік", day: "8:30–13:00, сніданок і обід" },
+  { name: "Початкова школа", sub: "0–4 клас, вересень–травень", price: "25 000 грн", per: "на місяць", terms: "+ 9 000 грн щорічний внесок", day: "9:00–18:00, харчування і продовжений день" },
+  { name: "Ліцей", sub: "5–12 клас, вересень–травень", price: "32 500 грн", per: "на місяць", terms: "+ 25 000 грн внесок на розвиток при вступі і кожному переведенні", day: "9:00–18:00, 3-⁠разове харчування" },
+  { name: "Літній табір", sub: "6–14 років, 5 змін", price: "12 600 грн", per: "за зміну 9 днів, 14 000 грн за 10 днів", terms: "Дати і ціни сезону 2027 уточнюйте за телефоном", day: "9:00–18:00, 3-⁠разове харчування" },
+  { name: "Басейн", sub: "з раннього віку", price: "За телефоном", per: "розклад і вартість не опубліковані", terms: "Уточнюйте:", tel: { display: "+38 (068) 526 15 82", tel: "+380685261582" }, day: "Заняття з інструктором" },
+];
+---
+<section id="tsiny" class="sec" data-rec="W-R004,W-R016,MA-R002,GA-R002" aria-labelledby="tsiny-h">
+  <div class="container">
+    <div class="sec__head">
+      <h2 id="tsiny-h">Ціни на 2026/2027 рік</h2>
+      <p class="sec__lead">Вартість за місяць, внески й умови договору для кожного підрозділу.</p>
+    </div>
+    <table class="prices">
+      <caption>Ціни навчального комплексу «Дивосвіт» на 2026/2027 рік</caption>
+      <thead><tr><th scope="col">Підрозділ</th><th scope="col" class="col-price">Вартість</th><th scope="col">Внески та умови</th><th scope="col">Режим дня</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row">{r.name}<span>{r.sub}</span></th>
+            <td data-label="Вартість" class="col-price"><span class="price">{r.price}<small>{r.per}</small></span></td>
+            <td data-label="Внески та умови" class="num"><span>{r.terms}{r.tel && <> <a class="link" href={`tel:${r.tel.tel}`}>{r.tel.display}</a></>}</span></td>
+            <td data-label="Режим дня" class="num">{r.day}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <div class="prices__foot">
+      <p>Ціни — за даними сторінок підрозділів на 2026/2027 навчальний рік.</p>
+      <FutureLink note="Розділ у розробці">Усі ціни та умови</FutureLink>
+    </div>
+  </div>
+</section>

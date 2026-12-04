@@ -1,0 +1,21 @@
+---
+// Один кампус. Facts: W-F007, W-F008, W-F010, W-F012, W-F023 (positioning, assumption — only the facts are stated).
+import Photo from "./Photo.astro";
+const list = ["Власна кухня", "Хімічна лабораторія", "Планетарій", "IT-клас", "Футбольне поле", "Психолог і логопед", "Англійська з носієм, німецька в ліцеї", "Ліцей — школа без гаджетів"];
+---
+<section id="kampus" class="sec" aria-labelledby="kampus-h">
+  <div class="container campus">
+    <div class="campus__photo">
+      <Photo name="kampus" widths={[480, 576]} w={576} h={720} alt="Учениці початкової школи разом розв’язують приклади на занятті" sizes="(min-width: 64rem) 500px, calc(100vw - 40px)" />
+    </div>
+    <div class="campus__text">
+      <h2 id="kampus-h">Один кампус: безпека і простір</h2>
+      <ul class="campus__lead">
+        <li><h3>Власний дитячий басейн «Три стихії»</h3><p>Плавання з раннього віку в садку, у ліцеї — замість частини уроків фізкультури.</p></li>
+        <li><h3>Сертифіковане укриття і цілодобова охорона</h3><p>Садок, школа і ліцей працюють на одній території ТВК «Південний».</p></li>
+      </ul>
+      <ul class="campus__list">{list.map((x) => <li>{x}</li>)}</ul>
+      <p class="campus__since">Садок працює понад 18 років, початкова школа — з 2011 року.</p>
+    </div>
+  </div>
+</section>
